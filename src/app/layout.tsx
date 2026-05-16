@@ -60,6 +60,7 @@ export const metadata: Metadata = {
     languages: { en: "/", "zh-CN": "/", "x-default": "/" },
   },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Minimum Units · 最小单元 — The Atomism of Everything" }],
     title: "Minimum Units — The Atomism of Everything",
     description:
       "Atom, token, gene, meme, photon, container. Every domain has its smallest unit — and civilizations advance by mastering them. Bilingual EN · 中文.",
@@ -70,6 +71,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: "Minimum Units — The Atomism of Everything",
     description:
