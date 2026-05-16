@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-feature-settings: "ss01" on, "ss02" on, "cv11" on;
+}
+
+.zh body, .zh {
+  font-family: var(--font-zh), var(--font-display), serif;
+}
+
+.zh .font-display {
+  font-family: var(--font-zh), var(--font-display), serif !important;
+}
+
+.zh .font-sans {
+  font-family: var(--font-zh), var(--font-sans), sans-serif !important;
+}
+
+.zh .tracking-tight {
+  letter-spacing: -0.005em;
+}
+
+/* Subtle grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  z-index: 60;
+}
+
+/* Number ticker */
+.number {
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+/* Hairline rule */
+.hairline {
+  border-top: 1px solid rgba(244, 236, 216, 0.15);
+}
+
+/* Domain card hover effect */
+.cell-hover {
+  transition: background 0.25s ease, transform 0.3s ease, color 0.25s ease;
+}
+
+.cell-hover:hover {
+  background: rgba(244, 236, 216, 0.04);
+  transform: translateY(-1px);
+}
+
+/* Glyph hero animation */
+@keyframes glyph-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+.breathe { animation: glyph-breathe 6s ease-in-out infinite; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit { animation: orbit 60s linear infinite; }
+
+/* Scroll-snap section indicator */
+.section-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth content transitions when language toggles */
+[data-lang-fade] {
+  transition: opacity 0.18s ease;
+}
